@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ออกแบบเสื้อยืดพร้อมโลโก้ออนไลน์ สั่งทำง่าย ราคาถูก จัดส่งทั่วไทย">
+    <title>LogoShirt Studio - ออกแบบเสื้อยืดออนไลน์</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <span class="logo-icon">👕</span>
+                <span class="logo-text">LogoShirt Studio</span>
+            </a>
+            <div class="nav-links">
+                <a href="#design-studio" class="nav-link active">ออกแบบ</a>
+                <a href="#how-it-works" class="nav-link">วิธีสั่งซื้อ</a>
+                <a href="#pricing" class="nav-link">ราคา</a>
+            </div>
+            <div class="nav-actions">
+                <button class="cart-btn" id="cartBtn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="#design-studio" class="mobile-nav-link">ออกแบบ</a>
+            <a href="#how-it-works" class="mobile-nav-link">วิธีสั่งซื้อ</a>
+            <a href="#pricing" class="mobile-nav-link">ราคา</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">
+                <span class="gradient-text">ออกแบบเสื้อยืด</span>
+                <br>ในแบบของคุณ
+            </h1>
+            <p class="hero-subtitle">อัพโหลดโลโก้ ลากวาง ปรับแต่ง สั่งซื้อได้ทันที!</p>
+            <a href="#design-studio" class="cta-btn">
+                <span>เริ่มออกแบบเลย</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 12h14M12 5l7 7-7 7" />
+                </svg>
+            </a>
+        </div>
+        <div class="hero-decoration">
+            <div class="floating-shirt shirt-1">👕</div>
+            <div class="floating-shirt shirt-2">👔</div>
+            <div class="floating-shirt shirt-3">🎽</div>
+        </div>
+    </section>
+
+    <!-- Design Studio Section -->
+    <section id="design-studio" class="design-studio">
+        <div class="studio-container">
+            <div class="section-header">
+                <h2 class="section-title">Design Studio</h2>
+                <p class="section-subtitle">สร้างสรรค์เสื้อยืดในแบบของคุณ</p>
+            </div>
+
+            <div class="studio-layout">
+                <!-- Left Panel: Controls -->
+                <div class="control-panel">
+                    <!-- Logo Upload -->
+                    <div class="control-card">
+                        <h3 class="control-title">
+                            <span class="control-icon">📤</span>
+                            อัพโหลดโลโก้
+                        </h3>
+                        <div class="upload-zone" id="uploadZone">
+                            <input type="file" id="logoInput" accept="image/*" hidden>
+                            <div class="upload-content">
+                                <div class="upload-icon">
+                                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="1.5">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                        <polyline points="17 8 12 3 7 8" />
+                                        <line x1="12" y1="3" x2="12" y2="15" />
+                                    </svg>
+                                </div>
+                                <p class="upload-text">ลากไฟล์มาวางที่นี่</p>
+                                <p class="upload-hint">หรือ คลิกเพื่อเลือกไฟล์</p>
+                                <span class="upload-formats">PNG, JPG, SVG (สูงสุด 5MB)</span>
+                            </div>
+                        </div>
+                        <div class="logo-preview" id="logoPreview" style="display: none;">
+                            <img id="previewImg" src="" alt="Logo Preview">
+                            <button class="remove-logo-btn" id="removeLogoBtn">✕</button>
+                        </div>
+                    </div>
+
+                    <!-- Color Picker -->
+                    <div class="control-card">
+                        <h3 class="control-title">
+                            <span class="control-icon">🎨</span>
+                            สีเสื้อ
+                        </h3>
+                        <div class="color-picker">
+                            <button class="color-option active" data-color="#ffffff" style="background: #ffffff"
+                                title="ขาว"></button>
+                            <button class="color-option" data-color="#1a1a2e" style="background: #1a1a2e"
+                                title="กรมท่า"></button>
+                            <button class="color-option" data-color="#16213e" style="background: #16213e"
+                                title="น้ำเงินเข้ม"></button>
+                            <button class="color-option" data-color="#0f3460" style="background: #0f3460"
+                                title="น้ำเงิน"></button>
+                            <button class="color-option" data-color="#e94560" style="background: #e94560"
+                                title="แดง"></button>
+                            <button class="color-option" data-color="#f39c12" style="background: #f39c12"
+                                title="เหลือง"></button>
+                            <button class="color-option" data-color="#27ae60" style="background: #27ae60"
+                                title="เขียว"></button>
+                            <button class="color-option" data-color="#8e44ad" style="background: #8e44ad"
+                                title="ม่วง"></button>
+                            <button class="color-option" data-color="#2c3e50" style="background: #2c3e50"
+                                title="เทาเข้ม"></button>
+                            <button class="color-option" data-color="#f8b739"
+                                style="background: linear-gradient(135deg, #f8b739, #ff6b6b)" title="Gradient"></button>
+                        </div>
+                    </div>
+
+                    <!-- Size Selector -->
+                    <div class="control-card">
+                        <h3 class="control-title">
+                            <span class="control-icon">📏</span>
+                            ไซส์
+                        </h3>
+                        <div class="size-selector">
+                            <button class="size-option" data-size="S">S</button>
+                            <button class="size-option" data-size="M">M</button>
+                            <button class="size-option active" data-size="L">L</button>
+                            <button class="size-option" data-size="XL">XL</button>
+                            <button class="size-option" data-size="XXL">XXL</button>
+                        </div>
+                        <div class="size-guide">
+                            <button class="size-guide-btn">📐 ตารางไซส์</button>
+                        </div>
+                    </div>
+
+                    <!-- Logo Controls (when logo is uploaded) -->
+                    <div class="control-card logo-controls" id="logoControls" style="display: none;">
+                        <h3 class="control-title">
+                            <span class="control-icon">✨</span>
+                            ปรับแต่งโลโก้
+                        </h3>
+                        <div class="slider-control">
+                            <label>ขนาด</label>
+                            <input type="range" id="logoSize" min="20" max="200" value="100">
+                            <span id="logoSizeValue">100%</span>
+                        </div>
+                        <div class="slider-control">
+                            <label>หมุน</label>
+                            <input type="range" id="logoRotation" min="0" max="360" value="0">
+                            <span id="logoRotationValue">0°</span>
+                        </div>
+                        <div class="position-hint">
+                            💡 ลากโลโก้บนเสื้อเพื่อปรับตำแหน่ง
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Center: Canvas Preview -->
+                <div class="canvas-container">
+                    <div class="canvas-tabs">
+                        <button class="tab-btn active" data-view="front">ด้านหน้า</button>
+                        <button class="tab-btn" data-view="back">ด้านหลัง</button>
+                    </div>
+                    <div class="tshirt-canvas" id="tshirtCanvas">
+                        <div class="tshirt-wrapper">
+                            <svg class="tshirt-svg" id="tshirtSvg" viewBox="0 0 400 480">
+                                <!-- T-Shirt Shape -->
+                                <path class="tshirt-body" id="tshirtBody" d="
+                                    M 80 80 
+                                    L 40 120 
+                                    L 60 200 
+                                    L 100 180 
+                                    L 100 420 
+                                    L 300 420 
+                                    L 300 180 
+                                    L 340 200 
+                                    L 360 120 
+                                    L 320 80 
+                                    L 280 100 
+                                    C 260 70, 140 70, 120 100 
+                                    L 80 80 Z
+                                " fill="#ffffff" />
+                                <!-- Collar -->
+                                <path class="tshirt-collar" d="
+                                    M 160 75
+                                    C 180 95, 220 95, 240 75
+                                " fill="none" stroke="#e0e0e0" stroke-width="3" />
+                            </svg>
+                            <!-- Logo Drop Zone -->
+                            <div class="logo-drop-zone" id="logoDropZone">
+                                <div class="logo-placeholder" id="logoPlaceholder">
+                                    <span>วางโลโก้ที่นี่</span>
+                                </div>
+                                <div class="placed-logo" id="placedLogo" style="display: none;">
+                                    <img id="canvasLogo" src="" alt="Logo">
+                                    <div class="resize-handles">
+                                        <div class="resize-handle nw"></div>
+                                        <div class="resize-handle ne"></div>
+                                        <div class="resize-handle sw"></div>
+                                        <div class="resize-handle se"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="canvas-actions">
+                        <button class="action-btn" id="resetBtn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                                <path d="M3 3v5h5" />
+                            </svg>
+                            รีเซ็ต
+                        </button>
+                        <button class="action-btn primary" id="addToCartBtn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <circle cx="9" cy="21" r="1"></circle>
+                                <circle cx="20" cy="21" r="1"></circle>
+                                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+                            </svg>
+                            เพิ่มลงตะกร้า
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Panel: Order Summary -->
+                <div class="order-panel">
+                    <div class="order-card">
+                        <h3 class="order-title">สรุปการออกแบบ</h3>
+                        <div class="order-details">
+                            <div class="detail-row">
+                                <span>สีเสื้อ</span>
+                                <span class="detail-value" id="selectedColor">ขาว</span>
+                            </div>
+                            <div class="detail-row">
+                                <span>ไซส์</span>
+                                <span class="detail-value" id="selectedSize">L</span>
+                            </div>
+                            <div class="detail-row">
+                                <span>โลโก้</span>
+                                <span class="detail-value" id="logoStatus">ยังไม่ได้อัพโหลด</span>
+                            </div>
+                        </div>
+                        <div class="quantity-selector">
+                            <label>จำนวน</label>
+                            <div class="quantity-controls">
+                                <button class="qty-btn" id="qtyMinus">−</button>
+                                <input type="number" id="quantity" value="1" min="1" max="100">
+                                <button class="qty-btn" id="qtyPlus">+</button>
+                            </div>
+                        </div>
+                        <div class="price-breakdown">
+                            <div class="price-row">
+                                <span>ราคาต่อตัว</span>
+                                <span>฿299</span>
+                            </div>
+                            <div class="price-row">
+                                <span>ค่าพิมพ์โลโก้</span>
+                                <span id="printPrice">฿50</span>
+                            </div>
+                            <div class="price-row total">
+                                <span>รวมทั้งหมด</span>
+                                <span class="total-price" id="totalPrice">฿349</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="how-it-works">
+        <div class="container">
+            <h2 class="section-title">วิธีสั่งซื้อ</h2>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <div class="step-icon">📤</div>
+                    <h3>อัพโหลดโลโก้</h3>
+                    <p>อัพโหลดไฟล์โลโก้ของคุณ (PNG, JPG, SVG)</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <div class="step-icon">🎨</div>
+                    <h3>ออกแบบ</h3>
+                    <p>เลือกสี ไซส์ และจัดวางโลโก้ตามต้องการ</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <div class="step-icon">🛒</div>
+                    <h3>สั่งซื้อ</h3>
+                    <p>เพิ่มลงตะกร้าและกรอกข้อมูลจัดส่ง</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <div class="step-icon">📦</div>
+                    <h3>รับสินค้า</h3>
+                    <p>จัดส่งถึงบ้านภายใน 3-5 วันทำการ</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="pricing-section">
+        <div class="container">
+            <h2 class="section-title">ราคา</h2>
+            <p class="section-subtitle">ยิ่งสั่งมาก ยิ่งถูก!</p>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="pricing-qty">1-10 ตัว</div>
+                    <div class="pricing-price">฿349<span>/ตัว</span></div>
+                    <ul class="pricing-features">
+                        <li>✓ เสื้อยืดคุณภาพ Cotton 100%</li>
+                        <li>✓ พิมพ์โลโก้ด้านหน้า</li>
+                        <li>✓ จัดส่งฟรีทั่วประเทศ</li>
+                    </ul>
+                </div>
+                <div class="pricing-card featured">
+                    <div class="pricing-badge">ยอดนิยม</div>
+                    <div class="pricing-qty">11-50 ตัว</div>
+                    <div class="pricing-price">฿299<span>/ตัว</span></div>
+                    <ul class="pricing-features">
+                        <li>✓ เสื้อยืดคุณภาพ Cotton 100%</li>
+                        <li>✓ พิมพ์โลโก้ด้านหน้า</li>
+                        <li>✓ จัดส่งฟรีทั่วประเทศ</li>
+                        <li>✓ ลด 15%</li>
+                    </ul>
+                </div>
+                <div class="pricing-card">
+                    <div class="pricing-qty">51+ ตัว</div>
+                    <div class="pricing-price">฿249<span>/ตัว</span></div>
+                    <ul class="pricing-features">
+                        <li>✓ เสื้อยืดคุณภาพ Cotton 100%</li>
+                        <li>✓ พิมพ์โลโก้ด้านหน้า</li>
+                        <li>✓ จัดส่งฟรีทั่วประเทศ</li>
+                        <li>✓ ลด 29%</li>
+                        <li>✓ ออกใบกำกับภาษี</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shopping Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>🛒 ตะกร้าสินค้า</h3>
+            <button class="close-cart" id="closeCart">✕</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="empty-cart">
+                <span class="empty-icon">🛒</span>
+                <p>ตะกร้าว่างเปล่า</p>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>รวมทั้งหมด</span>
+                <span class="cart-total-price" id="cartTotalPrice">฿0</span>
+            </div>
+            <button class="checkout-btn" id="checkoutBtn">
+                ดำเนินการสั่งซื้อ
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 12h14M12 5l7 7-7 7" />
+                </svg>
+            </button>
+        </div>
+    </div>
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+    <!-- Checkout Modal -->
+    <div class="modal" id="checkoutModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>📋 ข้อมูลการสั่งซื้อ</h3>
+                <button class="close-modal" id="closeModal">✕</button>
+            </div>
+            <form class="checkout-form" id="checkoutForm">
+                <div class="form-section">
+                    <h4>ข้อมูลผู้สั่งซื้อ</h4>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fullName">ชื่อ-นามสกุล *</label>
+                            <input type="text" id="fullName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">เบอร์โทรศัพท์ *</label>
+                            <input type="tel" id="phone" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">อีเมล</label>
+                        <input type="email" id="email">
+                    </div>
+                </div>
+                <div class="form-section">
+                    <h4>ที่อยู่จัดส่ง</h4>
+                    <div class="form-group">
+                        <label for="address">ที่อยู่ *</label>
+                        <textarea id="address" rows="3" required></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="district">แขวง/ตำบล *</label>
+                            <input type="text" id="district" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subdistrict">เขต/อำเภอ *</label>
+                            <input type="text" id="subdistrict" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="province">จังหวัด *</label>
+                            <input type="text" id="province" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="zipcode">รหัสไปรษณีย์ *</label>
+                            <input type="text" id="zipcode" required pattern="[0-9]{5}">
+                        </div>
+                    </div>
+                </div>
+                <div class="form-section">
+                    <h4>หมายเหตุ (ถ้ามี)</h4>
+                    <div class="form-group">
+                        <textarea id="notes" rows="2" placeholder="ข้อความถึงร้านค้า..."></textarea>
+                    </div>
+                </div>
+                <div class="order-summary-checkout">
+                    <h4>สรุปคำสั่งซื้อ</h4>
+                    <div id="checkoutOrderSummary"></div>
+                    <div class="checkout-total">
+                        <span>รวมทั้งหมด</span>
+                        <span id="checkoutTotal">฿0</span>
+                    </div>
+                </div>
+                <button type="submit" class="submit-order-btn">
+                    ✓ ยืนยันคำสั่งซื้อ
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Size Guide Modal -->
+    <div class="modal" id="sizeGuideModal">
+        <div class="modal-content size-guide-content">
+            <div class="modal-header">
+                <h3>ตารางไซส์เสื้อยืด</h3>
+                <button class="close-modal" id="closeSizeGuide">✕</button>
+            </div>
+            <div class="size-guide-table-wrapper">
+                <table class="size-guide-table">
+                    <thead>
+                        <tr>
+                            <th>ไซส์</th>
+                            <th>หน้าอก (นิ้ว)</th>
+                            <th>ความยาว (นิ้ว)</th>
+                            <th>ไหล่ (นิ้ว)</th>
+                            <th>น้ำหนัก (กก.)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>S</strong></td>
+                            <td>36-38</td>
+                            <td>26</td>
+                            <td>16</td>
+                            <td>45-55</td>
+                        </tr>
+                        <tr>
+                            <td><strong>M</strong></td>
+                            <td>38-40</td>
+                            <td>27</td>
+                            <td>17</td>
+                            <td>55-65</td>
+                        </tr>
+                        <tr class="recommended">
+                            <td><strong>L</strong></td>
+                            <td>40-42</td>
+                            <td>28</td>
+                            <td>18</td>
+                            <td>65-75</td>
+                        </tr>
+                        <tr>
+                            <td><strong>XL</strong></td>
+                            <td>42-44</td>
+                            <td>29</td>
+                            <td>19</td>
+                            <td>75-85</td>
+                        </tr>
+                        <tr>
+                            <td><strong>XXL</strong></td>
+                            <td>44-46</td>
+                            <td>30</td>
+                            <td>20</td>
+                            <td>85-95</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="size-guide-tips">
+                <h4>วิธีวัดไซส์</h4>
+                <ul>
+                    <li><strong>หน้าอก:</strong> วัดรอบหน้าอกส่วนที่กว้างที่สุด</li>
+                    <li><strong>ความยาว:</strong> วัดจากไหล่ถึงชายเสื้อ</li>
+                    <li><strong>ไหล่:</strong> วัดจากปลายไหล่ข้างหนึ่งถึงอีกข้างหนึ่ง</li>
+                </ul>
+                <p class="size-tip">หากอยู่ระหว่างไซส์ แนะนำให้เลือกไซส์ที่ใหญ่กว่า</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content success-content">
+            <div class="success-icon">🎉</div>
+            <h3>สั่งซื้อสำเร็จ!</h3>
+            <p>ขอบคุณที่สั่งซื้อกับเรา</p>
+            <p class="order-id">หมายเลขคำสั่งซื้อ: <strong id="orderNumber">ORD-000000</strong></p>
+            <p class="success-note">เราจะติดต่อกลับภายใน 24 ชั่วโมง</p>
+            <button class="success-btn" id="successCloseBtn">ปิด</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="logo-icon">👕</span>
+                    <span class="logo-text">LogoShirt Studio</span>
+                    <p>ออกแบบเสื้อยืดในแบบของคุณ</p>
+                </div>
+                <div class="footer-links">
+                    <h4>ลิงก์</h4>
+                    <a href="#design-studio">ออกแบบ</a>
+                    <a href="#how-it-works">วิธีสั่งซื้อ</a>
+                    <a href="#pricing">ราคา</a>
+                </div>
+                <div class="footer-contact">
+                    <h4>ติดต่อเรา</h4>
+                    <p>📞 02-xxx-xxxx</p>
+                    <p>📧 hello@logoshirt.co.th</p>
+                    <p>📍 กรุงเทพมหานคร</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 LogoShirt Studio. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="scripts/app.js"></script>
+    <script src="scripts/canvas.js"></script>
+    <script src="scripts/upload.js"></script>
+    <script src="scripts/checkout.js"></script>
+</body>
+
+</html>
